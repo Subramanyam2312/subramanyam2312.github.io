@@ -317,6 +317,17 @@ section{padding-block:clamp(64px,9vw,120px);scroll-margin-top:56px}
 .gj .shot{margin:0}
 .gj img{width:100%;height:auto;display:block;border:1.5px solid var(--fg);border-radius:6px;box-shadow:5px 5px 0 rgb(var(--ink-rgb) / .18)}
 .gj .wide{grid-column:1/-1;order:-1}
+/* 3D house visualisation (29 Dec 2026) */
+.house{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(28px,4vw,48px)}
+.house figure{min-width:0}
+.house img,.house-main img{width:100%;height:100%;object-fit:cover}
+.house .shot{aspect-ratio:3/2;box-shadow:5px 5px 0 rgb(var(--ink-rgb) / .18)}
+.house .plan{grid-column:span 2;grid-row:span 2;aspect-ratio:auto;position:relative;background:#F5F4F0}
+.house .plan img{position:absolute;inset:0;object-fit:contain}
+.house .room{display:grid;gap:8px;align-content:start}
+.house figcaption{font-size:.8rem;color:var(--muted)}
+.credit{margin-top:18px;font-size:.78rem;color:var(--muted)}
+@media (max-width:860px){.house{grid-template-columns:repeat(2,minmax(0,1fr))}.house .plan{grid-row:auto;aspect-ratio:1/1}}
 </style>
 </head>
 <body>
@@ -584,6 +595,34 @@ section{padding-block:clamp(64px,9vw,120px);scroll-margin-top:56px}
           <a class="link" href="https://uncultlabs.netlify.app" target="_blank" rel="noopener">Visit uncultlabs.netlify.app ↗</a>
         </div>
       </article>
+    </div>
+
+    <hr class="divide">
+
+    <!-- 3D house visualisation -->
+    <div id="house-3d">
+      <div class="proj">
+        <div class="proj-txt">
+          <p class="eyebrow">3D for construction</p>
+          <div><h3>A two-storey home, before it’s built</h3><p class="meta">3D house modelling · Chennai · Concept, December 2026</p></div>
+          <p>A house for a 1,500 sq ft plot, taken from floor plans to a furnished 3D model, so the owner can see the front, the rooms and the finishes before construction starts.</p>
+          <ul class="points">
+            <li><b>Plan to model</b>Two floors, a 2 BHK and a 3 BHK, with parking for two cars.</li>
+            <li><b>Realistic renders</b>Paint, tiles, wood and daylight, set up and rendered in Blender.</li>
+            <li><b>Views people can read</b>Street view, room views, and each floor opened up from above.</li>
+          </ul>
+          <ul class="tags"><li>3D modelling</li><li>Blender</li><li>Exterior</li><li>Interior</li></ul>
+        </div>
+        <div class="swing"><div class="swing-in shot house-main"><img src="assets/house-exterior.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="3D render of a white two-storey house with a dark louvre screen, a balcony and two cars parked under it"></div></div>
+      </div>
+      <div class="house">
+        <figure class="shot plan"><img src="assets/house-floor.jpg" width="1000" height="1005" loading="lazy" decoding="async" alt="First floor of the house opened up from above, showing three bedrooms, living, dining, kitchen and balcony"></figure>
+        <figure class="room"><div class="shot"><img src="assets/house-living.jpg" width="1000" height="667" loading="lazy" decoding="async" alt="Render of the living room with a cream sofa and wooden coffee table"></div><figcaption>Living room</figcaption></figure>
+        <figure class="room"><div class="shot"><img src="assets/house-kitchen.jpg" width="1000" height="667" loading="lazy" decoding="async" alt="Render of the kitchen with green lower units and a dark stone counter"></div><figcaption>Kitchen</figcaption></figure>
+        <figure class="room"><div class="shot"><img src="assets/house-bedroom.jpg" width="1000" height="667" loading="lazy" decoding="async" alt="Render of the master bedroom with rust cushions and sheer curtains"></div><figcaption>Master bedroom</figcaption></figure>
+        <figure class="room"><div class="shot"><img src="assets/house-bath.jpg" width="1000" height="667" loading="lazy" decoding="async" alt="Render of the master bathroom with green shower tiles and a round mirror"></div><figcaption>Master bathroom</figcaption></figure>
+      </div>
+      <p class="credit">Concept visuals, not construction drawings. Car model: “Car Concept”, Khronos, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, recoloured.</p>
     </div>
 
     <hr class="divide">
